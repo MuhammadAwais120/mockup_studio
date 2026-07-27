@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Clock - App Store & Google Play Mockup Studio</title>
+  
+  <!-- Google Fonts: Montserrat & Noto Sans Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Noto+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- html2canvas for high-res PNG exporting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- TOP TOOLBAR -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="logo-icon">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div>
+        <h1>Team Clock <span>Mockup Studio</span></h1>
+        <p class="subtitle">App Store & Play Store Showcase Generator</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="control-group">
+        <label><i class="fa-solid fa-palette"></i> Palette</label>
+        <select id="paletteSelect">
+          <option value="teamclock-dark">Team Clock Dark (#232329 & Orange)</option>
+          <option value="teamclock-light">Team Clock Light (White & Orange)</option>
+          <option value="sunset-glow">Sunset Deep (Ruby Red & Crimson)</option>
+          <option value="midnight-slate">Midnight Slate (#121216 & Gold)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label><i class="fa-solid fa-mobile-screen"></i> Device</label>
+        <select id="deviceSelect">
+          <option value="iphone16">iPhone 16 Pro (Titanium)</option>
+          <option value="pixel9">Google Pixel 9 Pro</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label><i class="fa-solid fa-expand"></i> Export Specs</label>
+        <select id="resolutionSelect">
+          <option value="1242x2688">App Store 6.5" / 6.7" (1242 × 2688)</option>
+          <option value="1080x1920">Google Play Store (1080 × 1920)</option>
+        </select>
+      </div>
+
+      <button id="exportAllBtn" class="btn btn-primary">
+        <i class="fa-solid fa-file-export"></i> Export All 6 Slides (PNG)
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION LAYOUT -->
+  <div class="studio-layout">
+
+    <!-- SIDEBAR EDITOR CONTROLS -->
+    <aside class="editor-sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-slide="1">Slide 1</button>
+        <button class="tab-btn" data-slide="2">Slide 2</button>
+        <button class="tab-btn" data-slide="3">Slide 3</button>
+        <button class="tab-btn" data-slide="4">Slide 4</button>
+        <button class="tab-btn" data-slide="5">Slide 5</button>
+        <button class="tab-btn" data-slide="6">Slide 6</button>
+      </div>
+
+      <div class="editor-body">
+        <h3 id="currentSlideTitle">Edit Slide 1: Hero & Vision</h3>
+        
+        <div class="form-field">
+          <label>Title Line 1</label>
+          <input type="text" id="titleLine1" value="Master Time.">
+        </div>
+
+        <div class="form-field">
+          <label>Title Line 2</label>
+          <input type="text" id="titleLine2" value="Live with Purpose.">
+        </div>
+
+        <div class="form-field">
+          <label>Subtext / Callout Banner</label>
+          <textarea id="subtextText" rows="2">Space for focus, routine & daily time management</textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Upload Custom Screenshot Image (Optional)</label>
+          <input type="file" id="screenshotUpload" accept="image/*">
+          <small>Upload raw screenshot PNG/JPEG file to overlay on frame</small>
+        </div>
+
+        <div class="form-field">
+          <label>Micro-Badge 1 Label</label>
+          <input type="text" id="badge1" value="Focus">
+        </div>
+
+        <div class="form-field">
+          <label>Micro-Badge 2 Label</label>
+          <input type="text" id="badge2" value="Routines">
+        </div>
+
+        <div class="form-field">
+          <label>Micro-Badge 3 Label</label>
+          <input type="text" id="badge3" value="Productivity">
+        </div>
+
+        <div class="editor-actions">
+          <button id="downloadCurrentBtn" class="btn btn-secondary">
+            <i class="fa-solid fa-download"></i> Download This Slide PNG
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CANVASES PREVIEW AREA -->
+    <main class="canvas-viewport">
+      <div class="slides-container" id="slidesContainer">
+
+        <!-- SLIDE 1: HERO & VISION -->
+        <div class="slide-card teamclock-dark" id="slide1">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-1"></div>
+            <div class="ambient-glow glow-2"></div>
+            <div class="curve-shape curve-1"></div>
+            <div class="curve-shape curve-2"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Master Time.</span>
+              <span class="t2">Live with Purpose.</span>
+            </h2>
+          </div>
+
+          <!-- Micro Floating Pills -->
+          <div class="floating-pills-group">
+            <div class="pill-chip chip-1"><i class="fa-solid fa-bolt"></i> <span class="badge-text-1">Focus</span></div>
+            <div class="pill-chip chip-2"><i class="fa-solid fa-users"></i> <span class="badge-text-2">Routines</span></div>
+            <div class="pill-chip chip-3"><i class="fa-solid fa-heart"></i> <span class="badge-text-3">Productivity</span></div>
+          </div>
+
+          <!-- Angled Dual Phone Mockups -->
+          <div class="dual-mockup-wrapper">
+            <!-- Back Phone Frame: Real World Clock Screen -->
+            <div class="phone-frame angled-back">
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+                <div class="real-worldclock-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>World Clock</span> <i class="fa-solid fa-plus"></i></div>
+                  <div class="real-main-card">
+                    <span class="location-name">Karachi, Pakistan</span>
+                    <div class="real-time-display">02:22 <span>PM</span></div>
+                    <div class="timezone-sub">GMT+05:00 • Jul 23</div>
+                    <div class="timeline-slider">
+                      <div class="ticks-line"></div>
+                      <div class="knob"><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-right"></i></div>
+                      <div class="timeline-labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                    </div>
+                  </div>
+                  <div class="city-item-active">
+                    <div><strong>Karachi, Pakistan</strong><br><small>GMT+05:00</small></div>
+                    <div class="item-time">02:22 <span>PM</span></div>
+                  </div>
+                </div>
+
+                <!-- Slim Bottom Navigation Bar -->
+                <div class="real-bottom-nav">
+                  <div class="nav-item active"><i class="fa-solid fa-globe"></i><span>World Clock</span></div>
+                  <div class="nav-item">
+                    <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="13" height="13"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+                  </div>
+                  <div class="nav-item"><i class="fa-solid fa-bell"></i></div>
+                  <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Front Phone Frame: Real Pomodoro Screen -->
+            <div class="phone-frame angled-front">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+                <div class="real-pomodoro-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>Pomodoro</span> <i class="fa-solid fa-plus"></i></div>
+                  <div class="pomo-card">
+                    <div class="pomo-tabs">
+                      <span class="ptab active">Focus</span>
+                      <span class="ptab">Short Break</span>
+                      <span class="ptab">Long Break</span>
+                    </div>
+                    <div class="big-timer-font">25:00</div>
+                    <div class="pomo-btn-row">
+                      <button class="pbtn"><i class="fa-solid fa-rotate-right"></i></button>
+                      <button class="pbtn play"><i class="fa-solid fa-play"></i></button>
+                      <button class="pbtn"><i class="fa-solid fa-sliders"></i></button>
+                    </div>
+                  </div>
+                  <div class="segmented-bar">
+                    <span class="seg active">Pending</span>
+                    <span class="seg">Completed</span>
+                  </div>
+                </div>
+
+                <!-- Slim Bottom Navigation Bar -->
+                <div class="real-bottom-nav">
+                  <div class="nav-item"><i class="fa-solid fa-globe"></i></div>
+                  <div class="nav-item active">
+                    <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="13" height="13"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+                    <span>Pomodoro</span>
+                  </div>
+                  <div class="nav-item"><i class="fa-solid fa-bell"></i></div>
+                  <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Space for focus, routine & daily time management</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: FOCUS & POMODORO -->
+        <div class="slide-card teamclock-dark" id="slide2">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-1"></div>
+            <div class="ambient-glow glow-3"></div>
+            <div class="curve-shape curve-3"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Deep Focus</span>
+              <span class="t2">Made Simple</span>
+            </h2>
+          </div>
+
+          <!-- Clean Floating Notification Chip -->
+          <div class="floating-badge-card badge-top-right">
+            <div class="badge-icon-square">
+              <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="16" height="16"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+            </div>
+            <div>
+              <strong>Pomodoro Session</strong>
+              <span>25:00 Focus Active!</span>
+            </div>
+          </div>
+
+          <!-- Upright Phone Frame with Real Pomodoro Screen UI -->
+          <div class="single-mockup-wrapper">
+            <div class="phone-frame upright-center">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+
+                <div class="real-pomodoro-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>Pomodoro</span> <i class="fa-solid fa-plus"></i></div>
+                  <div class="pomo-card">
+                    <div class="pomo-tabs">
+                      <span class="ptab active">Focus</span>
+                      <span class="ptab">Short Break</span>
+                      <span class="ptab">Long Break</span>
+                    </div>
+                    <div class="big-timer-font">25 : 00</div>
+                    <div class="pomo-btn-row">
+                      <button class="pbtn"><i class="fa-solid fa-rotate-right"></i></button>
+                      <button class="pbtn play"><i class="fa-solid fa-play"></i></button>
+                      <button class="pbtn"><i class="fa-solid fa-sliders"></i></button>
+                    </div>
+                  </div>
+                  <div class="segmented-bar">
+                    <span class="seg active">Pending</span>
+                    <span class="seg">Completed</span>
+                  </div>
+                </div>
+
+                <!-- Slim Bottom Navigation Bar -->
+                <div class="real-bottom-nav">
+                  <div class="nav-item"><i class="fa-solid fa-globe"></i></div>
+                  <div class="nav-item active">
+                    <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="13" height="13"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+                    <span>Pomodoro</span>
+                  </div>
+                  <div class="nav-item"><i class="fa-solid fa-bell"></i></div>
+                  <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bell-floating-icon">
+            <div class="bell-glow"><i class="fa-solid fa-bell"></i></div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Customizable focus & rest intervals</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: WORLD CLOCK -->
+        <div class="slide-card teamclock-dark" id="slide3">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-2"></div>
+            <div class="curve-shape curve-1"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Stay Synced</span>
+              <span class="t2">Across Time Zones</span>
+            </h2>
+          </div>
+
+          <!-- Floating Chat / Time Pills -->
+          <div class="floating-chat-bubble bubble-left">
+            <i class="fa-solid fa-clock"></i>
+            <span>Karachi 02:22 PM</span>
+          </div>
+
+          <div class="floating-chat-bubble bubble-right">
+            <span>GMT +05:00</span>
+            <i class="fa-solid fa-sun"></i>
+          </div>
+
+          <div class="single-mockup-wrapper">
+            <div class="phone-frame upright-center">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+
+                <div class="real-worldclock-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>World Clock</span> <i class="fa-solid fa-plus"></i></div>
+                  <div class="real-main-card">
+                    <span class="location-name">Karachi, Pakistan</span>
+                    <div class="real-time-display">02 : 22 <span>PM</span></div>
+                    <div class="timezone-sub">GMT+05:00 • Jul 23</div>
+                    <div class="timeline-slider">
+                      <div class="ticks-line"></div>
+                      <div class="knob"><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-right"></i></div>
+                      <div class="timeline-labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                    </div>
+                  </div>
+                  <div class="city-item-active">
+                    <div><strong>Karachi, Pakistan</strong><br><small>GMT+05:00</small></div>
+                    <div class="item-time">02:22 <span>PM</span></div>
+                  </div>
+                </div>
+
+                <!-- Slim Bottom Navigation Bar -->
+                <div class="real-bottom-nav">
+                  <div class="nav-item active"><i class="fa-solid fa-globe"></i><span>World Clock</span></div>
+                  <div class="nav-item">
+                    <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="13" height="13"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+                  </div>
+                  <div class="nav-item"><i class="fa-solid fa-bell"></i></div>
+                  <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Track global team time differences effortlessly</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: SMART ALARMS -->
+        <div class="slide-card teamclock-dark" id="slide4">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-1"></div>
+            <div class="curve-shape curve-2"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Never Miss</span>
+              <span class="t2">A Moment</span>
+            </h2>
+          </div>
+
+          <!-- Clean 3D Notification Bell Graphic -->
+          <div class="notification-3d-wrapper">
+            <div class="bell-3d-card">
+              <i class="fa-solid fa-bell bell-icon-large"></i>
+              <div class="notif-badge-pill">
+                <div>
+                  <strong>Active Alarm</strong>
+                  <span>23 hours and 59 minutes remain</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="single-mockup-wrapper">
+            <div class="phone-frame upright-center">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+
+                <div class="real-alarms-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>Alarms</span> <i class="fa-solid fa-plus"></i></div>
+                  
+                  <div class="real-alarm-card">
+                    <div class="ralarm-top-row">
+                      <div class="ralarm-left">
+                        <strong class="ralarm-title">Alarm</strong>
+                        <span class="ralarm-city">Karachi, Pakistan</span>
+                      </div>
+                      <div class="ralarm-right">
+                        <div class="ralarm-time-box">
+                          <span class="time-num">02:22</span>
+                          <div class="time-suffix-stack">
+                            <span class="am-pm">PM</span>
+                            <i class="fa-solid fa-moon moon-icon-sm"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ralarm-bottom-row">
+                      <div class="ralarm-sub"><i class="fa-solid fa-clock"></i> Today - 23h 59m remain</div>
+                      <div class="toggle-switch active"></div>
+                    </div>
+                  </div>
+
+                  <div class="real-alarm-card">
+                    <div class="ralarm-top-row">
+                      <div class="ralarm-left">
+                        <strong class="ralarm-title">Alarm</strong>
+                        <span class="ralarm-city">Karachi, Pakistan</span>
+                      </div>
+                      <div class="ralarm-right">
+                        <div class="ralarm-time-box">
+                          <span class="time-num">02:17</span>
+                          <div class="time-suffix-stack">
+                            <span class="am-pm">PM</span>
+                            <i class="fa-solid fa-moon moon-icon-sm"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ralarm-bottom-row">
+                      <div class="ralarm-sub"><i class="fa-solid fa-clock"></i> Today - 23h 54m remain</div>
+                      <div class="toggle-switch active"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slim Bottom Navigation Bar -->
+                <div class="real-bottom-nav">
+                  <div class="nav-item"><i class="fa-solid fa-globe"></i></div>
+                  <div class="nav-item">
+                    <svg class="pomo-svg-icon" viewBox="0 0 64 64" width="13" height="13"><path fill="currentColor" d="M61.96 31.649C60.747 10.563 49.854 7.48 41.072 7.479h-.001c-2.219.001-4.301.197-6.06.351c-.015-.959.026-1.986.187-3.121c.003-.016-.004-.03-.006-.045q.005-.012.006-.024c0-.353-.664-.64-1.486-.64c-.82 0-1.484.287-1.484.64a24.5 24.5 0 0 1-.917 3.371c-11.587.07-26.85 1.908-29.18 22.922C.441 46.184 15.336 60 32.093 60S62.841 46.975 61.96 31.649M35.635 10.787q.614-.055 1.269-.108c-.524.211-1.033.43-1.512.65c-.035-.158-.059-.346-.091-.514zm-5.559.238c-.131.273-.259.535-.382.776a9 9 0 0 0-.933-.742q.657-.022 1.315-.034m22.571 37.301C47.442 53.839 39.95 57 32.093 57c-8.007 0-15.96-3.544-21.276-9.48c-4.307-4.811-6.333-10.584-5.704-16.257c1.181-10.648 5.892-15.734 11.938-18.143c5.858-1.088 11.37.91 11.37.91s-12.529-3.11-17.442 12.988c6.183-9.639 16.823-6.802 19.622-10.355c0 6.869 4.992 3.536 7.515 6.63c3.246 3.978 4.434 11.106 8.168 12.51c-3.678-7.896 2.344-7.588-6.117-18.185c4.457 2.769 6.768-.033 12.854 2.462c-5.207-8.511-13.537-6.05-13.537-6.05s3.39-3.089 6.984-3.003c6.072 1.418 11.657 6.189 12.498 20.795c.342 5.965-1.902 11.826-6.319 16.504"/></svg>
+                  </div>
+                  <div class="nav-item active"><i class="fa-solid fa-bell"></i><span>Alarms</span></div>
+                  <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Flexible alarm schedules with ringtone controls</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 5: ADD ALARM SCREEN -->
+        <div class="slide-card teamclock-dark" id="slide5">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-3"></div>
+            <div class="curve-shape curve-3"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Focus & Wake Up</span>
+              <span class="t2">Your Way</span>
+            </h2>
+          </div>
+
+          <div class="single-mockup-wrapper">
+            <div class="phone-frame upright-center">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+
+                <div class="real-addalarm-body">
+                  <div class="modal-top-bar">
+                    <i class="fa-solid fa-xmark"></i> 
+                    <div class="modal-title-box">
+                      <strong>Add Alarm</strong>
+                      <span>23 hours and 59 minutes remain</span>
+                    </div> 
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  
+                  <!-- Perfectly Aligned 3-Column Time Picker Grid -->
+                  <div class="wheel-picker-container">
+                    <div class="wheel-grid-row dim">
+                      <span>12</span>
+                      <span>21</span>
+                      <span>AM</span>
+                    </div>
+                    <div class="wheel-grid-row dim">
+                      <span>01</span>
+                      <span>22</span>
+                      <span></span>
+                    </div>
+                    <div class="wheel-grid-row active">
+                      <span>02</span>
+                      <span>23</span>
+                      <span>PM</span>
+                    </div>
+                    <div class="wheel-grid-row dim">
+                      <span>03</span>
+                      <span>24</span>
+                      <span></span>
+                    </div>
+                    <div class="wheel-grid-row dim">
+                      <span>04</span>
+                      <span>25</span>
+                      <span></span>
+                    </div>
+                  </div>
+
+                  <!-- Exact Settings Options List -->
+                  <div class="add-options-card">
+                    <div class="opt-row"><span>Title</span><span class="val">Alarm &gt;</span></div>
+                    <div class="opt-row"><span>Timezone</span><span class="val">Karachi, Pakistan &gt;</span></div>
+                    <div class="opt-row"><span>Repeat</span><span class="val">None &gt;</span></div>
+                    <div class="opt-row"><span>Ringtone</span><span class="val">Basic Alarm &gt;</span></div>
+                    <div class="opt-row"><span>Loop</span><span class="val">Loop &gt;</span></div>
+                    <div class="opt-row"><span>Vibrate on ring</span><div class="toggle-switch"></div></div>
+                    <div class="opt-row"><span>Snooze enabled</span><div class="toggle-switch active"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Custom alarms, ambient soundscapes & vibration rules</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 6: WORLD CLOCK CITY SEARCH -->
+        <div class="slide-card teamclock-dark" id="slide6">
+          <div class="slide-bg-shapes">
+            <div class="ambient-glow glow-1"></div>
+            <div class="ambient-glow glow-2"></div>
+            <div class="curve-shape curve-1"></div>
+          </div>
+
+          <div class="slide-header">
+            <h2 class="slide-title">
+              <span class="t1">Personalize</span>
+              <span class="t2">Your Experience</span>
+            </h2>
+          </div>
+
+          <div class="single-mockup-wrapper">
+            <div class="phone-frame upright-center">
+              <div class="dynamic-island"></div>
+              <div class="screen-content custom-upload-target">
+                <div class="app-status-bar">
+                  <span>2:22</span>
+                  <div><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+                </div>
+
+                <div class="real-searchcity-body">
+                  <div class="real-top-bar"><i class="fa-solid fa-pen-to-square"></i> <span>World Clock</span> <i class="fa-solid fa-plus"></i></div>
+                  
+                  <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search City or Country</span>
+                  </div>
+
+                  <div class="city-search-list">
+                    <div class="cs-row"><span>Abidjan, Ivory Coast</span><span class="gmt-tag">GMT+00:00</span></div>
+                    <div class="cs-row"><span>Accra, Ghana</span><span class="gmt-tag">GMT+00:00</span></div>
+                    <div class="cs-row"><span>Addis Ababa, Ethiopia</span><span class="gmt-tag">GMT+03:00</span></div>
+                    <div class="cs-row"><span>Algiers, Algeria</span><span class="gmt-tag">GMT+01:00</span></div>
+                    <div class="cs-row"><span>Asmara, Eritrea</span><span class="gmt-tag">GMT+03:00</span></div>
+                    <div class="cs-row"><span>Bamako, Mali</span><span class="gmt-tag">GMT+00:00</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-banner-strip">
+            <span class="subtext-target">Search and add global cities in seconds</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
